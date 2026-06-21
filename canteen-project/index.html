@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="center-box">
+
+    <h2>🍽️ QUEUE-FREE CANTEEN</h2>
+
+    <input type="text" id="roll" placeholder="Enter Roll No">
+
+    <select id="type">
+        <option value="">Select Veg / Non-Veg</option>
+        <option value="Veg">Veg</option>
+        <option value="Non-Veg">Non-Veg</option>
+    </select>
+
+    <select id="payment">
+        <option value="">Select Payment</option>
+        <option value="Online">Online</option>
+        <option value="Offline">Offline</option>
+    </select>
+
+    <button onclick="go()">Continue</button>
+
+</div>
+
+<script>
+function go() {
+    let roll = document.getElementById("roll").value;
+    let type = document.getElementById("type").value;
+    let payment = document.getElementById("payment").value;
+
+    if (!roll || !type || !payment) {
+        alert("Fill all fields");
+        return;
+    }
+
+    localStorage.setItem("roll", roll);
+    localStorage.setItem("type", type);
+    localStorage.setItem("payment", payment);
+
+    window.location.href = "menu.html";
+}
+</script>
+
+</body>
+</html>

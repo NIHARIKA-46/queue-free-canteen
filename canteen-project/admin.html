@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="center-box" style="width:80%">
+
+    <h2>📊 LIVE ORDERS</h2>
+
+    <div id="orders"></div>
+
+</div>
+
+<script type="module">
+
+import { db, collection, getDocs } from "./firebase.js";
+
+async function loadOrders() {
+
+    const snapshot = await getDocs(collection(db, "orders"));
+
+    let html = "";
+
+    snapshot.forEach(doc => {
+
+        let data = doc.data();
+
+        let items = data.items?.map(i => i.name || i).join(", ") || "No items";
+
+        html += `
+        <div style="background:white;padding:10px;margin:10px;border-radius:10px">
+            <h3>Roll: ${data.roll}</h3>
+            <p>Items: ${items}</p>
+            <p>Total: ₹${data.total}</p>
+            <p>Payment: ${data.payment}</p>
+            <p>Status: ${data.status || "Preparing"}</p>
+        </div>
+        `;
+    });
+
+    document.getElementById("orders").innerHTML = html;
+}
+
+loadOrders();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>🛒 YOUR CART</h1>
+
+<div id="cart"></div>
+
+<h2>Total: ₹<span id="total">0</span></h2>
+
+<a href="payment.html">
+  <button class="pay-btn">Proceed to Payment 💳</button>
+</a>
+
+<script type="module">
+import { db, doc, getDoc } from "./firebase.js";
+
+let roll = localStorage.getItem("roll") || "guest";
+
+const ref = doc(db, "cart", roll);
+const snap = await getDoc(ref);
+
+let cart = snap.exists() ? snap.data().items : [];
+
+let div = document.getElementById("cart");
+let total = 0;
+
+cart.forEach(i => {
+  total += i.price;
+  div.innerHTML += `<p>${i.name} - ₹${i.price}</p>`;
+});
+
+document.getElementById("total").innerText = total;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Queue-Free Canteen</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="page">
+
+  <h1 class="title">🍽️ QUEUE-FREE CANTEEN</h1>
+
+  <div class="filter">
+    <button onclick="filterMenu('all')">All</button>
+    <button onclick="filterMenu('veg')">Veg 🌱</button>
+    <button onclick="filterMenu('nonveg')">Non-Veg 🍗</button>
+  </div>
+
+  <div id="menu" class="menu"></div>
+
+  <div class="cart">
+    <h2>🛒 Your Cart</h2>
+    <div id="cart"></div>
+    <h3>Total: ₹<span id="total">0</span></h3>
+
+    <button onclick="clearCart()">Clear Cart</button>
+
+    <a href="payment.html">
+      <button class="pay">Proceed to Payment 💳</button>
+    </a>
+  </div>
+
+</div>
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>

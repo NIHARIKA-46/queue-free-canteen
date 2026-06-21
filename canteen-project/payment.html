@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Payment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="center-box">
+
+```
+<h1>💳 Payment</h1>
+
+<p id="info"></p>
+
+<div class="payment-options">
+    <button onclick="selectPayment('Cash')">💵 Cash</button>
+    <button onclick="selectPayment('Online')">📱 Online</button>
+</div>
+
+<br>
+
+<button class="confirm-btn" onclick="placeOrder()">
+    ✅ Confirm Order
+</button>
+```
+
+</div>
+
+<script type="module">
+
+import {
+    db,
+    collection,
+    addDoc,
+    doc,
+    getDoc
+} from "./firebase.js";
+
+window.selectPayment = function(type){
+
+    localStorage.setItem("payment", type);
+
+    document.getElementById("info").innerHTML =
+    "Roll No: " + (localStorage.getItem("roll") || "guest") +
+    "<br><br>Payment Mode: " + type;
+};
+
+window.placeOrder = async function(){
+
+    let roll = localStorage.getItem("roll") || "guest";
+
+    let payment =
+        localStorage.getItem("payment") || "Cash";
+
+    const cartRef = doc(db, "cart", roll);
+
+    const snap = await getDoc(cartRef);
+
+    let cart = [];
+
+    if(snap.exists()){
+        cart = snap.data().items || [];
+    }
+
+    if(cart.length === 0){
+        alert("Cart is empty ❌");
+        return;
+    }
+
+    let total = 0;
+
+    cart.forEach(item=>{
+        total += item.price;
+    });
+
+    try{
+
+        await addDoc(collection(db,"orders"),{
+
+            roll: roll,
+            items: cart,
+            total: total,
+            payment: payment,
+            status: "Preparing",
+            time: new Date().toISOString()
+
+        });
+
+        alert("Order Placed Successfully ✅");
+
+        localStorage.setItem("lastTotal", total);
+
+        window.location.href = "final.html";
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        alert("Order Failed ❌");
+    }
+};
+
+window.onload = function(){
+
+    document.getElementById("info").innerHTML =
+    "Roll No: " + (localStorage.getItem("roll") || "guest") +
+    "<br><br>Select Payment Method";
+};
+
+</script>
+
+</body>
+</html>

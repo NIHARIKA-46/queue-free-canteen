@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🍽️ QUEUE-FREE CANTEEN</h1>
+<p>Pre-Order Food & Skip Long Queues</p>
+
+    <input type="text" id="rollno" placeholder="Enter Roll Number">
+
+    <button onclick="login()">Enter</button>
+</div>
+
+<script>
+function login() {
+
+    let roll = document.getElementById("rollno").value;
+
+    if (!roll) {
+        alert("Enter Roll Number");
+        return;
+    }
+
+    localStorage.setItem("roll", roll);
+
+    window.location.href = "menu.html";
+}
+</script>
+
+</body>
+</html>
